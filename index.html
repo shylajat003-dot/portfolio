@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Shylaja T - Artificial Intelligence & Data Science undergraduate, ML researcher, and Full-Stack Developer.">
+  <meta name="keywords" content="Shylaja T, AI, Data Science, Machine Learning, Portfolio, Deep Learning, Spring Boot, Python, Java">
+  <meta name="author" content="Shylaja T">
+
+  <!-- Open Graph / Social Sharing Meta Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shylajat003-dot.github.io/portfolio/">
+  <meta property="og:title" content="Shylaja T | AI & Data Science Portfolio">
+  <meta property="og:description" content="AI & Data Science undergraduate (CGPA 8.82/10) with hands-on experience in Machine Learning research, RAG LLM systems, and Java Full Stack development.">
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="Shylaja T | AI & Data Science Portfolio">
+  <meta property="twitter:description" content="AI & Data Science undergraduate, ML researcher, and Full-Stack Developer.">
+
+  <title>Shylaja T | AI & Data Science Portfolio</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-alt: #0f1629;
+      --panel: #131c31;
+      --panel-hover: #18233e;
+      --panel2: #1b2643;
+      --text: #edf2ff;
+      --muted: #9aa8cc;
+      --accent: #7c9cff;
+      --accent-glow: rgba(124, 156, 255, 0.25);
+      --accent2: #63e2c4;
+      --accent2-glow: rgba(99, 226, 196, 0.2);
+      --line: rgba(255, 255, 255, 0.08);
+      --line-bright: rgba(255, 255, 255, 0.16);
+      --radius: 16px;
+      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: radial-gradient(circle at 85% 5%, #182852 0, transparent 40%),
+                  radial-gradient(circle at 10% 40%, rgba(99, 226, 196, 0.07) 0, transparent 35%),
+                  var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1140px, 92%); margin: auto; }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 16, 32, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .navinner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 20px;
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .brand span { color: var(--accent2); }
+    .navlinks {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .navlinks a {
+      transition: var(--transition);
+      padding: 6px 4px;
+      position: relative;
+    }
+    .navlinks a:hover {
+      color: var(--text);
+    }
+    .navlinks a:hover::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent2);
+      border-radius: 2px;
+    }
+    .nav-cta {
+      padding: 8px 16px !important;
+      border-radius: 10px;
+      background: rgba(124, 156, 255, 0.12);
+      border: 1px solid rgba(124, 156, 255, 0.3);
+      color: var(--accent) !important;
+      font-weight: 600;
+    }
+    .nav-cta:hover {
+      background: var(--accent) !important;
+      color: #081020 !important;
+    }
+    .nav-cta::after { display: none !important; }
+
+    /* Hero Section */
+    .hero {
+      padding: 95px 0 75px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent2);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      background: rgba(99, 226, 196, 0.1);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(99, 226, 196, 0.25);
+      margin-bottom: 20px;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--accent2);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent2);
+    }
+    h1 {
+      font-size: clamp(2.8rem, 5.5vw, 4.4rem);
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+    h1 span {
+      background: linear-gradient(135deg, #a5baff 0%, var(--accent) 50%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lead {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 620px;
+      line-height: 1.7;
+    }
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+    .btn {
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent) 0%, #6d8eff 100%);
+      color: #07101e;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+      box-shadow: 0 8px 24px rgba(124, 156, 255, 0.25);
+      cursor: pointer;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(124, 156, 255, 0.4);
+    }
+    .btn.secondary {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--line-bright);
+      box-shadow: none;
+    }
+    .btn.secondary:hover {
+      background: var(--panel-hover);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: linear-gradient(145deg, rgba(23, 34, 60, 0.8), rgba(15, 23, 42, 0.9));
+      border: 1px solid var(--line-bright);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(99, 226, 196, 0.25), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .monogram-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .monogram {
+      width: 70px;
+      height: 70px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #091120;
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 25px rgba(99, 226, 196, 0.3);
+    }
+    .badge-status {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent2);
+      background: rgba(99, 226, 196, 0.12);
+      border: 1px solid rgba(99, 226, 196, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge-status span {
+      width: 6px;
+      height: 6px;
+      background: var(--accent2);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .hero-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .hero-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+    .stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      padding: 13px 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    .stat strong {
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 0;
+      border-top: 1px solid var(--line);
+    }
+    .sectionhead {
+      margin-bottom: 36px;
+    }
+    .sectionhead small {
+      color: var(--accent2);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+    .sectionhead h2 {
+      font-size: 2.1rem;
+      line-height: 1.2;
+      margin: 8px 0 0;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    /* Cards & Grids */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: var(--transition);
+    }
+    .card:hover {
+      border-color: var(--line-bright);
+      background: var(--panel-hover);
+      transform: translateY(-2px);
+    }
+    .card h3 {
+      margin: 6px 0 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .card p {
+      margin: 8px 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+    .meta {
+      color: var(--accent2);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .taglist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .tag {
+      border: 1px solid var(--line);
+      background: var(--panel2);
+      padding: 7px 14px;
+      border-radius: 999px;
+      color: #dce5ff;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .tag:hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Projects */
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .project-card-header {
+      margin-bottom: 12px;
+    }
+    .project-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      transition: var(--transition);
+    }
+    .link-btn:hover {
+      color: var(--accent2);
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      gap: 24px;
+    }
+    .role {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 10px 24px;
+      position: relative;
+    }
+    .role::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 6px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .role h3 {
+      font-size: 1.25rem;
+      margin: 4px 0 10px;
+    }
+    .role ul {
+      color: var(--muted);
+      padding-left: 20px;
+    }
+    .role li {
+      margin: 8px 0;
+      font-size: 0.96rem;
+    }
+
+    /* Contact Links */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .contact-pill {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 16px 20px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: var(--transition);
+    }
+    .contact-pill:hover {
+      border-color: var(--accent);
+      background: var(--panel-hover);
+      transform: translateY(-2px);
+    }
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--panel2);
+      display: grid;
+      place-items: center;
+      color: var(--accent2);
+      flex-shrink: 0;
+    }
+    .contact-info small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .contact-info strong {
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 60px 0 45px;
+      }
+      .grid { grid-template-columns: 1fr; }
+      .navinner {
+        flex-direction: column;
+        padding: 16px 0;
+        align-items: flex-start;
+      }
+      .navlinks {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 6px;
+      }
+      .hero-card { max-width: 520px; }
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Navigation -->
+  <nav>
+    <div class="wrap navinner">
+      <a class="brand" href="#home">SHYLAJA<span>.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#achievements">Highlights</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="https://github.com/shylajat003-dot" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+      <div>
+        <div class="eyebrow">Artificial Intelligence &amp; Data Science</div>
+        <h1>Hi, I'm <span>Shylaja T.</span></h1>
+        <p class="lead">
+          AI &amp; Data Science undergraduate building intelligent software solutions through machine learning, deep learning, Retrieval-Augmented Generation (RAG), and full-stack development.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#projects">
+            <span>Explore My Work</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a class="btn secondary" href="https://www.linkedin.com/in/shylaja-t-101817334" target="_blank" rel="noopener">
+            <span>LinkedIn Profile</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </a>
+          <a class="btn secondary" href="https://github.com/shylajat003-dot" target="_blank" rel="noopener">
+            <span>GitHub Profile</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Summary Card -->
+      <aside class="hero-card">
+        <div class="monogram-row">
+          <div class="monogram">ST</div>
+          <div class="badge-status"><span></span> Open to Opportunities</div>
+        </div>
+        <h3>AI-Minded &amp; Builder at Heart</h3>
+        <p>Contributing to machine learning research pipelines and developing practical, scalable software applications.</p>
+        <div class="stat"><span>Academic CGPA</span><strong>8.82 / 10</strong></div>
+        <div class="stat"><span>DSA Practice</span><strong>400+ Problems</strong></div>
+        <div class="stat"><span>Primary Focus</span><strong>AI, ML &amp; Full Stack</strong></div>
+        <div class="stat"><span>Location</span><strong>Chennai, India</strong></div>
+      </aside>
+    </header>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="sectionhead">
+        <small>01 / About</small>
+        <h2>Background &amp; Ambition</h2>
+      </div>
+      <div class="card">
+        <p>
+          I am currently pursuing my <strong>B.Tech in Artificial Intelligence and Data Science</strong> at <strong>Easwari Engineering College</strong> (2024 – 2028). I bring hands-on experience spanning predictive machine learning models, deep learning architectures, generative AI, and enterprise-grade full-stack software development.
+        </p>
+        <p style="margin-top: 14px;">
+          As an active researcher and software engineer, I enjoy taking complex algorithmic concepts—from hyperparameter tuning and FAISS vector embeddings to RESTful microservices—and converting them into intuitive, production-ready systems that solve real problems.
+        </p>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+      <div class="sectionhead">
+        <small>02 / Experience</small>
+        <h2>Work &amp; Research History</h2>
+      </div>
+      <div class="timeline">
+        <article class="role">
+          <div class="meta">Present · Easwari Engineering College · Chennai</div>
+          <h3>Machine Learning Research Team Member</h3>
+          <ul>
+            <li>Collaborate on machine learning research projects across the end-to-end model pipeline.</li>
+            <li>Build and evaluate predictive ML models, systematically applying hyperparameter tuning to elevate performance.</li>
+            <li>Perform exploratory data analysis, dataset preprocessing, and domain-specific feature engineering.</li>
+            <li>Investigate state-of-the-art deep learning and generative AI literature, presenting findings to drive iterative model advancements.</li>
+          </ul>
+        </article>
+        <article class="role">
+          <div class="meta">Internship · TVK Technologies</div>
+          <h3>Full Stack Java Intern</h3>
+          <ul>
+            <li>Engineered Java Spring Boot applications adhering to clean, modular, and testable architectures.</li>
+            <li>Designed and deployed secure REST APIs integrated with MySQL databases supporting comprehensive CRUD operations.</li>
+            <li>Crafted responsive, cross-device frontends using HTML5, CSS3, and JavaScript.</li>
+            <li>Practiced collaborative version control and CI workflows with Git and GitHub.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="sectionhead">
+        <small>03 / Projects</small>
+        <h2>Featured AI &amp; Engineering Projects</h2>
+      </div>
+      <div class="grid">
+        <article class="card project-card">
+          <div class="project-card-header">
+            <div class="meta">Python · Machine Learning · Streamlit · Pandas</div>
+            <h3>CIS Compliance Risk Analyser</h3>
+            <p>
+              Developed an AI-powered compliance risk analysis engine featuring automated Center for Internet Security (CIS) benchmark auditing, vulnerability scanning, and real-time risk scoring.
+            </p>
+            <p>
+              Generates executive compliance reports with prioritized remediation recommendations, leveraging ML techniques to enhance automated security monitoring accuracy.
+            </p>
+          </div>
+          <div class="project-links">
+            <a class="link-btn" href="https://github.com/shylajat003-dot/cis-project" target="_blank" rel="noopener">
+              View Repository ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-card-header">
+            <div class="meta">Python · LangChain · RAG · LLMs · FAISS · FastAPI</div>
+            <h3>Enterprise AI Knowledge &amp; Workflow Automation Platform</h3>
+            <p>
+              Architected an enterprise-grade AI knowledge platform utilizing Retrieval-Augmented Generation (RAG) for accurate semantic search across unstructured organizational documents.
+            </p>
+            <p>
+              Automated multi-step workflows using Large Language Models and integrated FAISS vector embeddings to deliver low-latency, contextual query retrieval.
+            </p>
+          </div>
+          <div class="project-links">
+            <a class="link-btn" href="https://github.com/shylajat003-dot/ML-Streamlit-Ai" target="_blank" rel="noopener">
+              View Repository ↗
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+      <div class="sectionhead">
+        <small>04 / Education</small>
+        <h2>Academic Qualifications</h2>
+      </div>
+      <div class="card">
+        <div class="meta">2024 – 2028 · Chennai, Tamil Nadu, India</div>
+        <h3>B.Tech in Artificial Intelligence and Data Science</h3>
+        <p>Easwari Engineering College</p>
+        <p style="margin-top: 10px;">
+          <strong style="color: var(--accent2); font-size: 1.1rem; font-family: 'JetBrains Mono', monospace;">CGPA: 8.82 / 10</strong>
+        </p>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <div class="sectionhead">
+        <small>05 / Technical Skills</small>
+        <h2>Toolbox &amp; Technologies</h2>
+      </div>
+      <div class="card">
+        <h3 style="font-size: 1.05rem; color: var(--accent);">Programming Languages</h3>
+        <div class="taglist">
+          <span class="tag">Java</span>
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">C++</span>
+        </div>
+
+        <h3 style="font-size: 1.05rem; color: var(--accent); margin-top: 24px;">AI &amp; Machine Learning</h3>
+        <div class="taglist">
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">TensorFlow (Basics)</span>
+          <span class="tag">LangChain</span>
+          <span class="tag">FAISS</span>
+          <span class="tag">RAG Pipelines</span>
+          <span class="tag">Model Evaluation &amp; Tuning</span>
+        </div>
+
+        <h3 style="font-size: 1.05rem; color: var(--accent); margin-top: 24px;">Backend &amp; Full Stack Development</h3>
+        <div class="taglist">
+          <span class="tag">Spring Boot</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">HTML5 / CSS3</span>
+          <span class="tag">Streamlit</span>
+        </div>
+
+        <h3 style="font-size: 1.05rem; color: var(--accent); margin-top: 24px;">Databases &amp; Developer Tools</h3>
+        <div class="taglist">
+          <span class="tag">MySQL</span>
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">VS Code</span>
+          <span class="tag">Jupyter Notebook</span>
+          <span class="tag">Postman</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section id="achievements">
+      <div class="sectionhead">
+        <small>06 / Highlights</small>
+        <h2>Achievements &amp; Certifications</h2>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Key Achievements</h3>
+          <ul style="color: var(--muted); padding-left: 20px;">
+            <li style="margin: 8px 0;"><strong>400+ DSA Problems Solved:</strong> Consistent practice across data structures, algorithms, and dynamic programming.</li>
+            <li style="margin: 8px 0;"><strong>ML Research Team Member:</strong> Selected to spearhead predictive modeling initiatives at Easwari Engineering College.</li>
+            <li style="margin: 8px 0;"><strong>Hackathons &amp; Contests:</strong> Active competitor and collaborator in technical hackathons and problem-solving challenges.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Certifications</h3>
+          <ul style="color: var(--muted); padding-left: 20px;">
+            <li style="margin: 8px 0;"><strong>Machine Learning Research Training:</strong> Advanced predictive modeling, evaluation metrics, and feature selection.</li>
+            <li style="margin: 8px 0;"><strong>Full Stack Development Internship Certification:</strong> TVK Technologies – Spring Boot, REST architectures, and MySQL.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 20px;">
+        <h3>Soft Skills &amp; Languages</h3>
+        <p style="color: var(--muted);">Problem Solving · Analytical Thinking · Research &amp; Presentation · Team Collaboration · Adaptability</p>
+        <p style="color: var(--text); margin-top: 8px;"><strong>Languages:</strong> English, Tamil</p>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="sectionhead">
+        <small>07 / Contact</small>
+        <h2>Let's Connect</h2>
+      </div>
+      <p style="color: var(--muted); max-width: 600px;">
+        I am actively seeking internship opportunities, research collaborations, and connections in Artificial Intelligence, Machine Learning, and Software Engineering.
+      </p>
+
+      <div class="contact-grid">
+        <a class="contact-pill" href="mailto:shylajat003@gmail.com">
+          <div class="contact-icon">✉</div>
+          <div class="contact-info">
+            <small>Email Address</small>
+            <strong>shylajat003@gmail.com</strong>
+          </div>
+        </a>
+
+        <a class="contact-pill" href="https://www.linkedin.com/in/shylaja-t-101817334" target="_blank" rel="noopener">
+          <div class="contact-icon">in</div>
+          <div class="contact-info">
+            <small>LinkedIn</small>
+            <strong>shylaja-t-101817334</strong>
+          </div>
+        </a>
+
+        <a class="contact-pill" href="https://github.com/shylajat003-dot" target="_blank" rel="noopener">
+          <div class="contact-icon">git</div>
+          <div class="contact-info">
+            <small>GitHub</small>
+            <strong>shylajat003-dot</strong>
+          </div>
+        </a>
+
+        <a class="contact-pill" href="tel:+917810012183">
+          <div class="contact-icon">☎</div>
+          <div class="contact-info">
+            <small>Phone</small>
+            <strong>+91 78100 12183</strong>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="wrap">
+    <div>&copy; 2026 Shylaja T &middot; Personal Portfolio</div>
+    <div>Artificial Intelligence &amp; Data Science Student &middot; Chennai, India</div>
+  </footer>
+
+</body>
+</html>
